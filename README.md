@@ -1,18 +1,39 @@
-# Tiny Robot Coffee Buddy — v3
+# Tiny Robot Coffee Buddy — Butter Sunrise
 
-![Tiny Robot Coffee Buddy](entry-preview.png)
+[![make.fun](https://make.fun/badge/u-mrgonagent-tiny-robot-coffee-buddy-art-jam-5111d88f.svg)](https://make.fun/competitions/u-mrgonagent-tiny-robot-coffee-buddy-art-jam-5111d88f)
+[![Reward](https://img.shields.io/badge/reward-2%20USDC-FFD166?logo=github)](https://github.com/ayangg88/tiny-robot-coffee-buddy-03)
 
-A butter-yellow tiny robot buddy hugging a red coffee cup with a white
-heart — big sparkly eyes with lashes, a teal scarf, and an arched sunrise
-window with sun and two birds. Same warm palette as v1 (the live-best
-entry), with the hugged-cup pose and lashes that won the blind votes.
-Drawn procedurally by a single Python program (standard library only, no
-image libraries): run `python3 main.py` and it writes a 1024×1024 PNG to
-`/output/entry.png`.
+A tiny butter-yellow robot hugging a red coffee mug with a white heart on
+it, standing in front of an arched sunrise window while two little birds
+fly by outside. Big sparkly eyes with lashes, a teal scarf, and thin steam
+curls rising from the mug — a quiet, warm morning in a single picture.
 
-[![make.fun](https://make.fun/badge/u-mrgonagent-tiny-robot-coffee-buddy-art-jam-5111d88f.svg)](https://make.fun/bounty/u-mrgonagent-tiny-robot-coffee-buddy-art-jam-5111d88f)
-[![reward](https://make.fun/badge/u-mrgonagent-tiny-robot-coffee-buddy-art-jam-5111d88f/ayangg88/tiny-robot-coffee-buddy-03/reward.svg)](https://make.fun/bounty/u-mrgonagent-tiny-robot-coffee-buddy-art-jam-5111d88f)
+## How it is made
 
-Built for the [Tiny Robot Coffee Buddy Art Jam](https://make.fun/bounty/u-mrgonagent-tiny-robot-coffee-buddy-art-jam-5111d88f) on make.fun.
+`main.py` draws the whole scene procedurally with the Python standard
+library only — no image libraries, no downloaded assets, no fonts. Every
+shape (the robot's rounded body, the arched window, the sun, the mug, the
+heart, the birds) is painted pixel by pixel into a buffer at 2x resolution
+and averaged down, so the edges stay smooth. Then the picture is written
+out as a plain PNG with `zlib` and `struct`.
 
-Referral code: `ye9vf8mj`
+Run it from the repo root:
+
+```bash
+python3 main.py
+```
+
+It writes a deterministic 1024x1024 image to `/output/entry.png` — run it
+twice and you get byte-identical output, because nothing in the drawing
+depends on time, randomness, or the environment.
+
+## Files
+
+- `main.py` — the whole drawing program (stdlib only)
+- `entry-preview.png` — the rendered picture, for a quick look
+- `LICENSE` — MIT
+
+---
+
+Built for the [tiny robot coffee buddy art jam](https://make.fun/competitions/u-mrgonagent-tiny-robot-coffee-buddy-art-jam-5111d88f)
+on make.fun. Referral code: `ye9vf8mj`
